@@ -33,11 +33,11 @@ When sorted purely as strings (`VARCHAR` / `CHAR`), MagNum values preserve true 
 
 | Decimal Value | MagNum (`EE#M`) | Lexicographical Rank | Notes |
 | ---: | :--- | :---: | :--- |
-| `1` | `01#1` | 1 | Single-digit magnitude |
-| `20` | `02#2` | 2 | `02#2` sorts after `01#1` |
-| `42.5` | `02#4` | 3 | Arbitrary precision in `M` |
-| `1,000` | `04#1` | 4 | Sorts after `02#425` |
-| `1,250,000` | `07#1` | 5 | Readable at a glance (`7` digits) |
+| `1` | `00#1` | 1 | Single-digit magnitude |
+| `20` | `01#2` | 2 | `01#2` sorts after `00#1` |
+| `42.5` | `01#4` | 3 | Arbitrary precision in `M` |
+| `1,000` | `03#1` | 4 | Sorts after `01#4` |
+| `1,250,000` | `06#1` | 5 | Readable at a glance (`6` digits) |
 
 *(Note: Adjust the exponent offset/examples above if your specification uses zero-based exponents like `00#1` for $10^0$ or signed offsets for negative numbers.)*
 
@@ -67,6 +67,6 @@ Check the [main repository](https://github.com/martinheier68/MagNum) for source 
 
 ## Typical Use Cases
 
-1. **Composite Sort Keys:** Embedding numeric counters or sizes inside composite `VARCHAR` keys alongside timestamps or identifiers.
-2. **File & Dataset Naming:** Ensuring sequential files sort chronologically/numerically in directory listings and mainframe dataset lists.
+1. **High-Density System Monitoring:** In terminal-based monitoring views with limited screen width (such as 80- or 132-column consoles), MagNum packs more metrics onto a single data line while keeping every value instantly scannable, sortable, and filterable by magnitude.
+2. **Composite Sort Keys:** Embedding numeric counters or sizes inside composite `VARCHAR` keys alongside timestamps or identifiers.
 3. **Log & Audit Trails:** Compact, readable metrics that can be filtered and sorted with standard command-line tools (`sort`, `grep`, `awk`).
