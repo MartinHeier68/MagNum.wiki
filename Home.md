@@ -35,9 +35,9 @@ When sorted purely as strings (`VARCHAR` / `CHAR`), MagNum values preserve true 
 | ---: | :--- | :---: | :--- |
 | `1` | `01#1` | 1 | Single-digit magnitude |
 | `20` | `02#2` | 2 | `02#2` sorts after `01#1` |
-| `42.5` | `02#425` | 3 | Arbitrary precision in `M` |
+| `42.5` | `02#4` | 3 | Arbitrary precision in `M` |
 | `1,000` | `04#1` | 4 | Sorts after `02#425` |
-| `1,250,000` | `07#125` | 5 | Readable at a glance (`7` digits) |
+| `1,250,000` | `07#1` | 5 | Readable at a glance (`7` digits) |
 
 *(Note: Adjust the exponent offset/examples above if your specification uses zero-based exponents like `00#1` for $10^0$ or signed offsets for negative numbers.)*
 
