@@ -12,6 +12,7 @@ Standard numeric strings and scientific notation fail when sorted alphabetically
 * Standard scientific notation (`1.0E3` vs. `2.0E1`) still sorts by the mantissa first, placing `1.0E3` (1,000) before `2.0E1` (20).
 * Zero-padded fixed-width numbers (`000000000020`) waste storage space, are hard for humans to read at a glance, and break once an arbitrary maximum length is exceeded.
 * Large numbers without thousands separators—and especially zero-padded strings (`000001250000`)—make it hard for humans to gauge scale. 
+* Suffix notation keeps numbers compact by using units such as K and M, but it makes it harder for people to compare values and understand their actual size. For example, at first glance, it is not immediately clear that 12K is larger than 500.
 
 **MagNum solves this** by placing a fixed-width magnitude prefix before the separator `#`, followed by the normalized mantissa (`EE#M`). Standard ASCII/EBCDIC `ORDER BY` or `SORT` operations automatically produce the exact mathematical order.
 **MagNum's leading magnitude** (`EE#`) gives immediate visual orientation without counting digits.
